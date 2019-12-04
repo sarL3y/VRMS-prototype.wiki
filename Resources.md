@@ -33,20 +33,20 @@ More on using Docker and the concepts of containerization:
 
 #### Build and serve the website locally
 
-This command starts a jekyll server locally. The server watches for changes to
+This command starts the server locally. The server watches for changes to
 the source files and rebuilds and refreshes the site automatically in your browser.
 
 ```bash
 docker-compose up
 ```
 
-Now browse to http://localhost:4000
+Now browse to http://localhost:3000
 
 #### Tear down
 
-To stop and completely remove the jekyll server (i.e. the running Docker container):
+To stop and completely remove the server (i.e. the running Docker container(s)):
 
-*(do this anytime Docker or jekyll configuration or other repository settings change)*
+*(do this anytime Docker other repository settings change)*
 
 ```bash
 docker-compose down
@@ -76,15 +76,15 @@ This section discusses some tips and best practices for working with Git.
 
 1. Push that commit(s) to your online GitHub fork.
 
-1. From the `hackforla` repository, create a Pull Request which asks `hackforla` to pull changes from your fork into the main repository.
+1. From the `vrms-prototype` repository, create a Pull Request which asks `vrms-prototype` to pull changes from your fork into the main repository.
 
-1. After the owner of the `hackforla` repository approves and merges your Pull Request, your changes will be live on the website. 
+1. After the owner of the `vrms-prototype` repository approves and merges your Pull Request, your changes will be live on the website. 
 
 #### Forking and cloning the repository with proper security
 
 ##### Step 1: Become a member of the repository Team
 
-In the `hfla-site` slack channel, send your GitHub name to the project manager (or on the slack channel thread) and we'll add you as a member to the GitHub repository Team.
+In the `vrms` slack channel, send your GitHub name to the project manager (or on the slack channel thread) and we'll add you as a member to the GitHub repository Team.
 
 Once you have accepted the GitHub invite (comes via email or in your GitHub notifications), please do the following:
 
@@ -94,11 +94,11 @@ Once you have accepted the GitHub invite (comes via email or in your GitHub noti
 
 ##### Step 2: Fork the repository
 
-In https://github.com/hackforla/website, look for the fork icon in the top right. Click it and create a fork of the repository.
+In https://github.com/hackforla/vrms-prototype, look for the fork icon in the top right. Click it and create a fork of the repository.
 
 For git beginners, a fork is a copy of the repository that will be placed on your GitHub account url.
 
-It should create a copy here: https://github.com/your_GitHub_user_name/website, where `your_GitHub_user_name` is replaced with exactly that.
+It should create a copy here: https://github.com/your_GitHub_user_name/vrms-prototype, where `your_GitHub_user_name` is replaced with exactly that.
 
 Note that this copy is on a remote server on the GitHub website and not on your computer yet.
 
@@ -113,10 +113,10 @@ First create a new folder on your desktop that will contain `hackforla` projects
 In your shell, navigate there then run the following commands:
 
 ```bash
-git clone https://github.com/your_GitHub_user_name/website.git
+git clone https://github.com/your_GitHub_user_name/vrms-prototype.git
 ```
 
-You should now have a new folder in your `hackforla` folder called `website`.
+You should now have a new folder in your `hackforla` folder called `vrms-prototype`.
 
 Verify which URL your `origin` remote is pointing to:
 
@@ -124,16 +124,16 @@ Verify which URL your `origin` remote is pointing to:
 git remote show origin
 ```
 
-If you accidentally cloned the `hackforla/website.git` then you can change your local copy to upload to your fork with the following:
+If you accidentally cloned the `hackforla/vrms-prototype.git` then you can change your local copy to upload to your fork with the following:
 
 ```bash
-git remote set-url origin https://github.com/your_user_name/website.git
+git remote set-url origin https://github.com/your_user_name/vrms-prototype.git
 ```
 
 Add another remote called `upstream` that points to the `hackforla` version of the repository. This will allow you to incorporate changes later:
 
 ```bash
-git remote add upstream https://github.com/hackforla/website.git
+git remote add upstream https://github.com/hackforla/vrms-prototype.git
 ```
 
 ##### Step 4: Change to a new branch
@@ -148,7 +148,7 @@ Star (`*`) indicates which branch you're on
 git branch
 ```
 
-By default you should start on the `gh-pages` branch.
+By default you should start on the `master` branch.
 
 This command will (create and) change to a new branch:
 
@@ -173,18 +173,15 @@ Assuming you have a local clone with remotes `upstream` (this repo) and `origin`
 ```bash
 # WARNING: this will erase local pending changes!
 # commit them to a different branch or use git stash
-git checkout gh-pages
+git checkout master
 git fetch upstream
-git reset --hard upstream/gh-pages
+git reset --hard upstream/master
 ```
 
-Creating a new branch for a feature/bugfix from this reset `gh-pages` will lead to a clean, easy merge down the line.
+Creating a new branch for a feature/bug fix from this reset `master` will lead to a clean, easy merge down the line.
 
 
 [docker]: https://docs.docker.com/get-started/
 [dockercompose]: https://docs.docker.com/compose/gettingstarted/
 [dockerdesktop]: https://docs.docker.com/install/#supported-platforms
 [dockertoolbox]: https://docs.docker.com/toolbox/overview/
-[ghpages]: https://pages.github.com/
-[jekyll]: https://jekyllrb.com
-[jekyllcli]: https://jekyllrb.com/docs/usage/
